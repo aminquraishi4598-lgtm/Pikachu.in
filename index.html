@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pro AI Video Studio - Technolog</title>
+  <title>All-in-One AI Video Studio - Technolog</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { margin: 0; padding: 14px; background: #060913; color: #f8fafc; display: flex; justify-content: center; }
+    body { margin: 0; padding: 12px; background: #060913; color: #f8fafc; display: flex; justify-content: center; }
     .box { width: 100%; max-width: 720px; background: #111827; padding: 18px; border-radius: 16px; border: 1px solid #1f2937; }
-    h1 { font-size: 1.35rem; margin: 0 0 6px; color: #38bdf8; text-align: center; }
-    p.sub { font-size: 0.82rem; color: #9ca3af; text-align: center; margin: 0 0 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 10px 0 5px; color: #e5e7eb; }
-    input, select, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #374151; background: #060913; color: #fff; font-size: 0.95rem; }
-    textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; color: #38bdf8; text-align: center; }
+    p.sub { font-size: 0.8rem; color: #9ca3af; text-align: center; margin: 0 0 14px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin: 10px 0 4px; color: #e5e7eb; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid #374151; background: #060913; color: #fff; font-size: 0.92rem; }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row > div { flex: 1; min-width: 140px; }
     button { width: 100%; padding: 14px; margin-top: 14px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
@@ -21,52 +21,34 @@
     #dlBtn { background: #16a34a; color: #fff; display: none; }
     .bar { width: 100%; height: 8px; background: #1f2937; border-radius: 10px; overflow: hidden; margin-top: 12px; }
     .fill { width: 0%; height: 100%; background: #38bdf8; transition: 0.3s; }
-    .msg { margin-top: 10px; font-size: 0.9rem; color: #fbbf24; text-align: center; font-weight: 600; min-height: 22px; }
-    canvas { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; margin-top: 14px; border: 2px solid #374151; display: block; }
+    .msg { margin-top: 10px; font-size: 0.9rem; color: #fbbf24; text-align: center; font-weight: 600; min-height: 22px; padding: 6px; background: #090d16; border-radius: 8px; }
+    canvas { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; margin-top: 12px; border: 2px solid #374151; display: block; }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>Pro AI Video Studio</h1>
-    <p class="sub">1-Click Script to Video &bull; Adam Deep Voice &bull; Auto Visuals</p>
+    <h1>All-in-One AI Video Studio</h1>
+    <p class="sub">1-Click Script to Video &bull; Adam Voice &bull; Multi-Size &bull; Auto Visuals</p>
 
-    <label>1. Video Title:</label>
-    <input type="text" id="tIn" value="अगर न्यूक्लियर पावर प्लांट फट गया तो क्या होगा?" />
+    <div class="row">
+      <div><label>1. Video Title:</label><input type="text" id="tIn" value="अगर न्यूक्लियर पावर प्लांट फट गया तो क्या होगा?" /></div>
+      <div><label>2. Size:</label><select id="szIn"><option value="1280x720" selected>YouTube (16:9)</option><option value="720x1280">Shorts/Reels (9:16)</option></select></div>
+    </div>
 
-    <label>2. अपनी पूरी स्क्रिप्ट यहां पेस्ट करें:</label>
+    <label>3. अपनी पूरी स्क्रिप्ट यहां पेस्ट करें:</label>
     <textarea id="sIn" placeholder="यहां स्क्रिप्ट पेस्ट करें..."></textarea>
 
     <div class="row">
-      <div>
-        <label>3. Visual Theme:</label>
-        <select id="thIn">
-          <option value="blue" selected>Sci-Fi Blue 3D</option>
-          <option value="red">Nuclear Red &amp; Fire</option>
-          <option value="green">Tech Matrix Green</option>
-        </select>
-      </div>
-      <div>
-        <label>4. Voice Style:</label>
-        <select id="vStyle">
-          <option value="0.72" selected>Adam Deep Male (भारी आवाज)</option>
-          <option value="0.90">Normal Male (सामान्य पुरुष)</option>
-          <option value="1.00">Default Voice</option>
-        </select>
-      </div>
+      <div><label>4. Visual Theme:</label><select id="thIn"><option value="blue" selected>Sci-Fi Blue 3D</option><option value="red">Nuclear Red Fire</option><option value="green">Tech Matrix Green</option></select></div>
+      <div><label>5. Adam Voice Bass:</label><select id="vStyle"><option value="0.72" selected>Adam Deep Male</option><option value="0.90">Normal Male</option><option value="1.00">Default Voice</option></select></div>
     </div>
 
     <div class="row">
-      <div>
-        <label>5. (वैकल्पिक) अपनी फोटो चुनें:</label>
-        <input type="file" id="imgIn" accept="image/*" multiple />
-      </div>
-      <div>
-        <label>6. (वैकल्पिक) MP3 आवाज चुनें:</label>
-        <input type="file" id="audIn" accept="audio/*" />
-      </div>
+      <div><label>6. (वैकल्पिक) अपनी फोटो:</label><input type="file" id="imgIn" accept="image/*" multiple /></div>
+      <div><label>7. (वैकल्पिक) MP3 आवाज:</label><input type="file" id="audIn" accept="audio/*" /></div>
     </div>
 
-    <button type="button" id="goBtn" onclick="startVideo()">▶ 1-Click Generate Full Video</button>
+    <button type="button" id="goBtn">▶ 1-Click Generate Full Video</button>
     <div class="bar"><div class="fill" id="pBar"></div></div>
     <div class="msg" id="msgBox">तैयार है। स्क्रिप्ट पेस्ट करें और नीला बटन दबाएं।</div>
     <canvas id="cv" width="1280" height="720"></canvas>
@@ -74,22 +56,19 @@
   </div>
 
   <script>
-    var cv = document.getElementById('cv');
-    var ctx = cv.getContext('2d');
-    var imgs = [];
-    var allVoices = [];
+    window.onerror = function(e) { document.getElementById('msgBox').textContent = '⚠️ Error: ' + e; };
+    var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), imgs = [], allVoices = [];
+    function loadV() { if (window.speechSynthesis) allVoices = window.speechSynthesis.getVoices(); }
+    loadV(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = loadV;
 
-    function loadV() {
-      if (window.speechSynthesis) allVoices = window.speechSynthesis.getVoices();
-    }
-    loadV();
-    if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = loadV;
+    document.getElementById('szIn').onchange = function() {
+      var p = this.value.split('x'); cv.width = +p[0]; cv.height = +p[1]; paint(0, 0, 'Ready');
+    };
 
     document.getElementById('imgIn').onchange = async function(e) {
       imgs = [];
-      for (var f of e.target.files) {
-        var im = new Image();
-        im.src = URL.createObjectURL(f);
+      for (var i = 0; i < e.target.files.length; i++) {
+        var im = new Image(); im.src = URL.createObjectURL(e.target.files[i]);
         await new Promise(function(r) { im.onload = r; im.onerror = r; });
         if (im.width > 0) imgs.push(im);
       }
@@ -97,147 +76,99 @@
     };
 
     function paint(now, idx, line) {
-      var t = now / 1000;
-      var th = document.getElementById('thIn').value;
+      var W = cv.width, H = cv.height, t = now / 1000, th = document.getElementById('thIn').value;
       var c1 = th === 'red' ? '#140606' : (th === 'green' ? '#04120c' : '#060b19');
       var c2 = th === 'red' ? '#7f1d1d' : (th === 'green' ? '#065f46' : '#1e3a8a');
       var c3 = th === 'red' ? '#f97316' : (th === 'green' ? '#10b981' : '#38bdf8');
+      var g = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, Math.max(W, H)*0.7);
+      g.addColorStop(0, c2); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      var g = ctx.createRadialGradient(640, 360, 50, 640, 360, 750);
-      g.addColorStop(0, c2);
-      g.addColorStop(1, c1);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 1280, 720);
-
-      for (var i = 0; i < 20; i++) {
-        var x = ((i * 173 + t * 45) % 1340) - 30;
-        var y = ((i * 97 + Math.sin(t + i) * 35) % 720);
-        ctx.beginPath();
-        ctx.arc(x, y, 4 + (i % 4) * 2, 0, 6.28);
-        ctx.fillStyle = c3 + '55';
-        ctx.fill();
+      for (var i = 0; i < 18; i++) {
+        ctx.beginPath(); ctx.arc(((i*173 + t*45) % (W+60)) - 30, (i*97 + Math.sin(t+i)*35) % H, 4+(i%4)*2, 0, 6.28);
+        ctx.fillStyle = c3 + '55'; ctx.fill();
       }
 
       if (imgs.length > 0) {
-        var im = imgs[idx % imgs.length];
-        var sc = Math.max(1280 / im.width, 720 / im.height) * (1 + (t % 6) * 0.015);
-        ctx.drawImage(im, (1280 - im.width * sc) / 2, (720 - im.height * sc) / 2, im.width * sc, im.height * sc);
+        var im = imgs[idx % imgs.length], sc = Math.max(W/im.width, H/im.height) * (1 + (t%6)*0.015);
+        ctx.drawImage(im, (W - im.width*sc)/2, (H - im.height*sc)/2, im.width*sc, im.height*sc);
       } else {
         for (var b = -10; b <= 10; b++) {
-          var bh = 20 + Math.abs(Math.sin(t * 7 + b * 0.5)) * 65;
-          ctx.fillStyle = c3;
-          ctx.fillRect(640 + b * 18 - 5, 310 - bh / 2, 10, bh);
+          var bh = 20 + Math.abs(Math.sin(t*7 + b*0.5)) * 60;
+          ctx.fillStyle = c3; ctx.fillRect(W/2 + b*16 - 4, H*0.42 - bh/2, 8, bh);
         }
       }
 
       var title = document.getElementById('tIn').value;
       if (title) {
-        ctx.fillStyle = 'rgba(0,0,0,0.7)';
-        ctx.fillRect(0, 0, 1280, 64);
-        ctx.fillStyle = c3;
-        ctx.font = 'bold 28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(title, 640, 42);
+        ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(0, 0, W, 60);
+        ctx.fillStyle = c3; ctx.font = 'bold ' + Math.round(W*0.024) + 'px sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText(title, W/2, 40);
       }
 
       if (line) {
-        ctx.font = 'bold 30px sans-serif';
-        ctx.textAlign = 'center';
-        var words = line.split(' ');
-        var cur = '', arr = [];
+        ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
+        var words = line.split(' '), cur = '', arr = [];
         for (var w = 0; w < words.length; w++) {
           var test = cur + words[w] + ' ';
-          if (ctx.measureText(test).width > 1100 && w > 0) { arr.push(cur); cur = words[w] + ' '; }
+          if (ctx.measureText(test).width > W - 120 && w > 0) { arr.push(cur); cur = words[w] + ' '; }
           else cur = test;
         }
         arr.push(cur);
-        var bh2 = arr.length * 40 + 24;
-        ctx.fillStyle = 'rgba(0,0,0,0.78)';
-        ctx.fillRect(60, 690 - bh2, 1160, bh2);
+        var bh2 = arr.length * 38 + 22;
+        ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(40, H - 30 - bh2, W - 80, bh2);
         ctx.fillStyle = '#fff';
-        for (var k = 0; k < arr.length; k++) ctx.fillText(arr[k], 640, 690 - bh2 + 36 + k * 40);
+        for (var k = 0; k < arr.length; k++) ctx.fillText(arr[k], W/2, H - 30 - bh2 + 34 + k*38);
       }
     }
+    paint(0, 0, 'All-in-One Studio Ready');
 
-    paint(0, 0, 'Pro AI Video Studio Ready');
-
-    async function startVideo() {
-      var msg = document.getElementById('msgBox');
-      var btn = document.getElementById('goBtn');
-      var dl = document.getElementById('dlBtn');
-      var bar = document.getElementById('pBar');
+    document.getElementById('goBtn').onclick = async function() {
+      var msg = document.getElementById('msgBox'), btn = this, dl = document.getElementById('dlBtn'), bar = document.getElementById('pBar');
       var text = document.getElementById('sIn').value.trim();
-
-      if (!text) {
-        msg.textContent = '⚠️ पहले बॉक्स नंबर 2 में स्क्रिप्ट पेस्ट करें!';
-        return;
-      }
+      if (!text) { msg.textContent = '⚠️ पहले स्क्रिप्ट पेस्ट करें!'; return; }
 
       try {
         if (window.speechSynthesis) window.speechSynthesis.cancel();
-        var lines = text.split(/(?<=[।.?!])\s+/).filter(function(s) { return s.trim().length > 0; });
-        btn.disabled = true;
-        dl.style.display = 'none';
-        bar.style.width = '5%';
+        var raw = text.replace(/([।.?!])/g, '$1|').split('|'), lines = [];
+        for (var x = 0; x < raw.length; x++) if (raw[x].trim()) lines.push(raw[x].trim());
 
-        var stream = cv.captureStream(25);
-        var audEl = null;
-        var audFile = document.getElementById('audIn').files[0];
+        btn.disabled = true; dl.style.display = 'none'; bar.style.width = '5%';
+        msg.textContent = '⏳ वीडियो बनना शुरू हो गया है...';
 
-        if (audFile) {
-          var ac = new (window.AudioContext || window.webkitAudioContext)();
-          var dest = ac.createMediaStreamDestination();
-          audEl = new Audio(URL.createObjectURL(audFile));
-          var src = ac.createMediaElementSource(audEl);
-          src.connect(dest);
-          src.connect(ac.destination);
-          stream = new MediaStream(stream.getVideoTracks().concat(dest.stream.getAudioTracks()));
-        }
-
-        var chunks = [];
-        var rec = new MediaRecorder(stream);
-        rec.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
-        rec.onstop = function() {
-          var blob = new Blob(chunks, { type: 'video/webm' });
-          var url = URL.createObjectURL(blob);
-          dl.style.display = 'block';
-          dl.onclick = function() {
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'pro-ai-video.webm';
-            a.click();
+        var rec = null, chunks = [], audEl = null, audFile = document.getElementById('audIn').files[0];
+        if (typeof cv.captureStream === 'function' && typeof MediaRecorder !== 'undefined') {
+          var stream = cv.captureStream(25);
+          if (audFile) {
+            var ac = new (window.AudioContext || window.webkitAudioContext)(), dest = ac.createMediaStreamDestination();
+            audEl = new Audio(URL.createObjectURL(audFile));
+            var src = ac.createMediaElementSource(audEl); src.connect(dest); src.connect(ac.destination);
+            stream = new MediaStream(stream.getVideoTracks().concat(dest.stream.getAudioTracks()));
+          }
+          rec = new MediaRecorder(stream);
+          rec.ondataavailable = function(e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          rec.onstop = function() {
+            var url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+            dl.style.display = 'block';
+            dl.onclick = function() { var a = document.createElement('a'); a.href = url; a.download = 'studio-video.webm'; a.click(); };
+            bar.style.width = '100%'; msg.textContent = '✅ वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।'; btn.disabled = false;
           };
-          bar.style.width = '100%';
-          msg.textContent = '✅ वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
-          btn.disabled = false;
-        };
-
-        rec.start(250);
-        var idx = 0, run = true;
-        function anim(now) {
-          if (!run) return;
-          paint(now, idx, lines[idx] || '');
-          requestAnimationFrame(anim);
+          rec.start(250);
         }
+
+        var idx = 0, run = true;
+        function anim(now) { if (!run) return; paint(now, idx, lines[idx] || ''); requestAnimationFrame(anim); }
         requestAnimationFrame(anim);
 
         if (audEl) {
           await audEl.play();
-          var dur = await new Promise(function(r) {
-            audEl.onloadedmetadata = function() { r(audEl.duration || lines.length * 3.5); };
-            setTimeout(function() { r(lines.length * 3.5); }, 1500);
-          });
-          var step = (dur / lines.length) * 1000;
+          var dur = await new Promise(function(r) { audEl.onloadedmetadata = function() { r(audEl.duration || lines.length*3.5); }; setTimeout(function() { r(lines.length*3.5); }, 1500); });
           for (var i = 0; i < lines.length; i++) {
-            idx = i;
-            bar.style.width = Math.round(((i + 1) / lines.length) * 100) + '%';
-            msg.textContent = '🎬 रिकॉर्डिंग: सीन ' + (i + 1) + ' / ' + lines.length;
-            await new Promise(function(r) { setTimeout(r, step); });
+            idx = i; bar.style.width = Math.round(((i+1)/lines.length)*100) + '%';
+            msg.textContent = '🎬 रिकॉर्डिंग: सीन ' + (i+1) + ' / ' + lines.length;
+            await new Promise(function(r) { setTimeout(r, (dur/lines.length)*1000); });
           }
           audEl.pause();
         } else {
           var pVal = parseFloat(document.getElementById('vStyle').value);
           for (var i = 0; i < lines.length; i++) {
-            idx = i;
-            bar.style.width = Math.round(((i + 1) / lines.length) * 100) + '%';
     
