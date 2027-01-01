@@ -3,248 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-Click AI Video Maker (Adam Deep Male Voice)</title>
+  <title>Pro AI Video Studio - Technolog</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; padding: 14px; background: #070b14; color: #f8fafc;
+      margin: 0; padding: 12px; background: #050811; color: #f8fafc;
       display: flex; flex-direction: column; align-items: center;
     }
-    .container {
-      width: 100%; max-width: 720px; background: #111827;
-      padding: 20px; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
-      border: 1px solid #1f2937;
+    .studio {
+      width: 100%; max-width: 780px; background: #0f172a;
+      padding: 20px; border-radius: 18px; border: 1px solid #1e293b;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
     }
-    h1 { font-size: 1.4rem; margin: 0 0 6px; color: #38bdf8; text-align: center; }
-    p.sub { font-size: 0.85rem; color: #9ca3af; text-align: center; margin: 0 0 18px; }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 12px 0 6px; color: #e5e7eb; }
-    textarea, select, input[type="text"], input[type="file"] {
-      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #374151;
-      background: #070b14; color: #f8fafc; font-size: 0.95rem;
+    .header { text-align: center; margin-bottom: 18px; border-bottom: 1px solid #1e293b; padding-bottom: 14px; }
+    .header h1 { font-size: 1.5rem; margin: 0; color: #38bdf8; }
+    .header p { font-size: 0.85rem; color: #94a3b8; margin: 6px 0 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 10px 0 5px; color: #cbd5e1; }
+    input[type="text"], select, textarea, input[type="file"] {
+      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #334155;
+      background: #050811; color: #f8fafc; font-size: 0.95rem;
     }
-    textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row > div { flex: 1; min-width: 145px; }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.55; }
+    .btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     button {
-      width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 10px;
+      flex: 1; min-width: 160px; padding: 15px; border: none; border-radius: 12px;
       font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    #startBtn { background: linear-gradient(90deg, #0284c7, #2563eb); color: #fff; }
-    #startBtn:disabled { background: #374151; cursor: not-allowed; }
-    #downloadBtn { background: #16a34a; color: #fff; display: none; }
-    .canvas-wrap {
-      margin-top: 18px; width: 100%; aspect-ratio: 16/9; background: #000;
-      border-radius: 12px; overflow: hidden; border: 2px solid #374151;
+    #generateBtn { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; }
+    #generateBtn:disabled { background: #334155; cursor: not-allowed; }
+    #stopBtn { background: #dc2626; color: #fff; display: none; max-width: 140px; }
+    #downloadBtn { background: #16a34a; color: #fff; display: none; margin-top: 12px; width: 100%; }
+    .progress-box {
+      width: 100%; height: 10px; background: #1e293b; border-radius: 99px;
+      overflow: hidden; margin-top: 14px;
     }
-    canvas { width: 100%; height: 100%; display: block; }
+    .progress-fill { width: 0%; height: 100%; background: #38bdf8; transition: width 0.3s; }
     .status {
-      margin-top: 12px; font-size: 0.9rem; color: #fbbf24; text-align: center; min-height: 24px;
-      font-weight: 600;
+      margin-top: 10px; font-size: 0.92rem; color: #fbbf24; text-align: center;
+      font-weight: 600; min-height: 22px;
     }
-    .note {
-      font-size: 0.78rem; color: #9ca3af; margin-top: 6px; line-height: 1.4;
+    .preview-area {
+      margin-top: 16px; width: 100%; display: flex; justify-content: center;
+      background: #02040a; border-radius: 12px; padding: 10px; border: 1px solid #1e293b;
     }
+    canvas { max-width: 100%; max-height: 420px; border-radius: 8px; background: #000; }
+    .hint { font-size: 0.78rem; color: #94a3b8; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>1-Click AI Video Maker (Adam Style Voice)</h1>
-    <p class="sub">Deep Male Voice &bull; Auto 3D AI Visuals &bull; Full Video Export</p>
+  <div class="studio">
+    <div class="header">
+      <h1>Pro AI Video Studio</h1>
+      <p>1-Click Script to Video &bull; Adam Deep Voice &bull; Multi-Format &bull; Free Export</p>
+    </div>
 
-    <label>1. Video Topic (अंग्रेजी में लिखें ताकि सही 3D इमेज बने):</label>
-    <input type="text" id="topicInput" value="nuclear power plant 3d cutaway explosion realistic" />
-
-    <label>2. अपनी पूरी हिंदी या अंग्रेजी स्क्रिप्ट यहां पेस्ट करें:</label>
-    <textarea id="scriptInput" placeholder="यहां अपनी वीडियो की स्क्रिप्ट पेस्ट करें..."></textarea>
-
-    <div class="row">
+    <div class="grid">
       <div>
-        <label>3. आवाज चुनें (Voice):</label>
-        <select id="voiceSelect"></select>
+        <label>1. Video Title (वीडियो का शीर्षक):</label>
+        <input type="text" id="titleInput" value="अगर न्यूक्लियर पावर प्लांट फट गया तो क्या होगा?" />
       </div>
       <div>
-        <label>4. आवाज का भारीपन (Adam Bass):</label>
-        <select id="pitchSelect">
-          <option value="0.72" selected>Adam Deep Male (सबसे भारी)</option>
-          <option value="0.85">Medium Male (सामान्य पुरुष)</option>
-          <option value="1.0">Default Voice (साधारण)</option>
+        <label>2. Channel Watermark (चैनल नाम):</label>
+        <input type="text" id="brandInput" value="Technolog" />
+      </div>
+    </div>
+
+    <label>3. अपनी पूरी हिंदी या अंग्रेजी स्क्रिप्ट यहां पेस्ट करें:</label>
+    <textarea id="scriptInput" placeholder="यहां अपनी पूरी स्क्रिप्ट पेस्ट करें..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label>4. Video Size (प्लेटफॉर्म साइज):</label>
+        <select id="ratioSelect">
+          <option value="1280x720" selected>YouTube Landscape (16:9)</option>
+          <option value="720x1280">YouTube Shorts / Reels (9:16)</option>
+          <option value="1080x1080">Facebook / Instagram Square (1:1)</option>
+        </select>
+      </div>
+      <div>
+        <label>5. Visual Theme (बैकग्राउंड स्टाइल):</label>
+        <select id="themeSelect">
+          <option value="scifi" selected>Sci-Fi Blue &amp; 3D Particles</option>
+          <option value="danger">Nuclear Red &amp; Fire Glow</option>
+          <option value="matrix">Tech Emerald &amp; Cyber Grid</option>
+          <option value="royal">Deep Space Purple &amp; Gold</option>
         </select>
       </div>
     </div>
 
-    <label>5. (वैकल्पिक) अगर आपके पास ElevenLabs/Luvvoice की MP3 आवाज है तो यहां चुनें:</label>
-    <input type="file" id="audioFileInput" accept="audio/*" />
-    <div class="note">*यदि आप MP3 अपलोड करेंगे, तो वह सीधे वीडियो फाइल के अंदर जुड़कर डाउनलोड होगी। खाली छोड़ने पर टूल खुद Adam स्टाइल आवाज बोलेगा।</div>
+    <div class="grid">
+      <div>
+        <label>6. Voice Selection (आवाज चुनें):</label>
+        <select id="voiceSelect"></select>
+      </div>
+      <div>
+        <label>7. Adam Deep Bass &amp; Speed:</label>
+        <select id="voiceStyleSelect">
+          <option value="0.72|0.95" selected>Adam Deep Male (भारी और गंभीर)</option>
+          <option value="0.85|1.0">Documentary Male (सामान्य पुरुष)</option>
+          <option value="1.0|1.05">Fast Energetic (तेज़ रफ्तार)</option>
+        </select>
+      </div>
+    </div>
 
-    <button id="startBtn">1-Click Generate Full Video</button>
-    <div class="status" id="statusText">तैयार है। स्क्रिप्ट पेस्ट करके बटन दबाएं।</div>
+    <div class="grid">
+      <div>
+        <label>8. (वैकल्पिक) अपनी फोटो जोड़ें (Multiple Photos):</label>
+        <input type="file" id="imgInput" accept="image/*" multiple />
+      </div>
+      <div>
+        <label>9. (वैकल्पिक) अपनी MP3 आवाज जोड़ें:</label>
+        <input type="file" id="audioInput" accept="audio/*" />
+      </div>
+    </div>
+    <div class="hint">*टिप: यदि आप Luvvoice/ElevenLabs की MP3 आवाज अपलोड करेंगे, तो वह सीधे वीडियो फाइल के अंदर जुड़कर डाउनलोड होगी।</div>
 
-    <div class="canvas-wrap">
+    <div class="btn-row">
+      <button type="button" id="generateBtn">1-Click Generate Full Video</button>
+      <button type="button" id="stopBtn">Stop</button>
+    </div>
+
+    <div class="progress-box"><div class="progress-fill" id="progressBar"></div></div>
+    <div class="status" id="statusText">तैयार है। स्क्रिप्ट पेस्ट करें और नीला बटन दबाएं।</div>
+
+    <div class="preview-area">
       <canvas id="videoCanvas" width="1280" height="720"></canvas>
     </div>
 
-    <button id="downloadBtn">Download Video (.webm)</button>
+    <button type="button" id="downloadBtn">Download Final Video (.webm)</button>
   </div>
 
   <script>
-    const topicInput = document.getElementById('topicInput');
+    const titleInput = document.getElementById('titleInput');
+    const brandInput = document.getElementById('brandInput');
     const scriptInput = document.getElementById('scriptInput');
+    const ratioSelect = document.getElementById('ratioSelect');
+    const themeSelect = document.getElementById('themeSelect');
     const voiceSelect = document.getElementById('voiceSelect');
-    const pitchSelect = document.getElementById('pitchSelect');
-    const audioFileInput = document.getElementById('audioFileInput');
-    const startBtn = document.getElementById('startBtn');
+    const voiceStyleSelect = document.getElementById('voiceStyleSelect');
+    const imgInput = document.getElementById('imgInput');
+    const audioInput = document.getElementById('audioInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const stopBtn = document.getElementById('stopBtn');
     const downloadBtn = document.getElementById('downloadBtn');
+    const progressBar = document.getElementById('progressBar');
     const statusText = document.getElementById('statusText');
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
 
     let voices = [];
-    let recordedChunks = [];
-    let mediaRecorder;
+    let userImages = [];
+    let isRunning = false;
+    let activeRecorder = null;
 
     function populateVoices() {
-      voices = speechSynthesis.getVoices();
+      if (!('speechSynthesis' in window)) return;
+      voices = window.speechSynthesis.getVoices();
       voiceSelect.innerHTML = '';
+      if (voices.length === 0) {
+        const o = document.createElement('option');
+        o.value = '';
+        o.textContent = 'System Default Hindi Voice';
+        voiceSelect.appendChild(o);
+        return;
+      }
       const sorted = [...voices].sort((a, b) => {
-        const aScore = (a.lang.includes('hi') ? 10 : 0) + (a.name.toLowerCase().includes('male') || a.name.toLowerCase().includes('madhur') || a.name.toLowerCase().includes('hemant') ? 5 : 0);
-        const bScore = (b.lang.includes('hi') ? 10 : 0) + (b.name.toLowerCase().includes('male') || b.name.toLowerCase().includes('madhur') || b.name.toLowerCase().includes('hemant') ? 5 : 0);
+        const aScore = (a.lang.toLowerCase().includes('hi') ? 10 : 0) + (a.name.toLowerCase().includes('male') ? 5 : 0);
+        const bScore = (b.lang.toLowerCase().includes('hi') ? 10 : 0) + (b.name.toLowerCase().includes('male') ? 5 : 0);
         return bScore - aScore;
       });
       sorted.forEach((v) => {
-        const opt = document.createElement('option');
-        opt.value = v.name;
-        opt.textContent = v.name + ' (' + v.lang + ')';
-        voiceSelect.appendChild(opt);
+        const o = document.createElement('option');
+        o.value = v.name;
+        o.textContent = v.name + ' (' + v.lang + ')';
+        voiceSelect.appendChild(o);
       });
     }
     populateVoices();
-    if (speechSynthesis.onvoiceschanged !== undefined) {
-      speechSynthesis.onvoiceschanged = populateVoices;
-    }
+    if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = populateVoices;
 
-    function loadSceneImage(promptText, seed) {
-      return new Promise((resolve) => {
+    ratioSelect.addEventListener('change', () => {
+      const parts = ratioSelect.value.split('x');
+      canvas.width = parseInt(parts[0], 10);
+      canvas.height = parseInt(parts[1], 10);
+      drawFrame(performance.now(), 0, 'Preview Ready');
+    });
+
+    imgInput.addEventListener('change', async (e) => {
+      userImages = [];
+      for (const file of Array.from(e.target.files)) {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
-        const encoded = encodeURIComponent(promptText + ', cinematic 3d render, dramatic lighting, ultra detailed, scene ' + seed);
-        img.src = 'https://pollinations.ai' + encoded + '?width=1280&height=720&nologo=true&seed=' + seed;
-        const timer = setTimeout(() => resolve(null), 6000);
-        img.onload = () => { clearTimeout(timer); resolve(img); };
-        img.onerror = () => { clearTimeout(timer); resolve(null); };
-      });
+        img.src = URL.createObjectURL(file);
+        await new Promise((r) => { img.onload = r; img.onerror = r; });
+        if (img.width > 0) userImages.push(img);
+      }
+      statusText.textContent = userImages.length + ' फोटो लोड हो गई हैं।';
+    });
+
+    function getThemeColors(name) {
+      if (name === 'danger') return ['#120606', '#7f1d1d', '#f97316'];
+      if (name === 'matrix') return ['#04120c', '#065f46', '#10b981'];
+      if (name === 'royal') return ['#0d061a', '#4c1d95', '#fbbf24'];
+      return ['#060b19', '#1e3a8a', '#38bdf8'];
     }
 
-    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+    function drawWrappedText(text, centerX, bottomY, maxWidth, fontSize) {
+      if (!text) return;
+      ctx.font = 'bold ' + fontSize + 'px sans-serif';
+      ctx.textAlign = 'center';
       const words = text.split(' ');
       let line = '';
       const lines = [];
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = context.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
           lines.push(line.trim());
-          line = words[n] + ' ';
+          line = words[i] + ' ';
         } else {
-          line = testLine;
+          line = test;
         }
       }
       lines.push(line.trim());
 
-      const boxHeight = lines.length * lineHeight + 24;
-      const boxY = y - boxHeight + 16;
-      context.fillStyle = 'rgba(0, 0, 0, 0.78)';
-      context.fillRect(60, boxY, canvas.width - 120, boxHeight);
+      const lineH = fontSize * 1.35;
+      const boxH = lines.length * lineH + 26;
+      const boxW = maxWidth + 60;
+      const boxX = (canvas.width - boxW) / 2;
+      const boxY = bottomY - boxH;
 
-      context.fillStyle = '#ffffff';
-      lines.forEach((l, i) => {
-        context.fillText(l, x, boxY + 34 + i * lineHeight);
-      });
-    }
-
-    startBtn.addEventListener('click', async () => {
-      const text = scriptInput.value.trim();
-      const topic = topicInput.value.trim() || 'science technology 3d animation';
-      if (!text) {
-        alert('कृपया पहले अपनी स्क्रिप्ट पेस्ट करें!');
-        return;
-      }
-
-      speechSynthesis.cancel();
-
-      const sentences = text
-        .split(/(?<=[।.?!])\s+/)
-        .map((s) => s.trim())
-        .filter((s) => s.length > 0);
-
-      startBtn.disabled = true;
-      downloadBtn.style.display = 'none';
-      recordedChunks = [];
-
-      const sceneImages = [];
-      for (let i = 0; i < sentences.length; i++) {
-        statusText.textContent = '3D AI इमेज बन रही है: सीन ' + (i + 1) + ' / ' + sentences.length + '...';
-        const img = await loadSceneImage(topic, i + 301);
-        sceneImages.push(img);
-      }
-
-      const canvasStream = canvas.captureStream(30);
-      let finalStream = canvasStream;
-      let audioElement = null;
-      let audioCtx = null;
-
-      if (audioFileInput.files.length > 0) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const dest = audioCtx.createMediaStreamDestination();
-        audioElement = new Audio(URL.createObjectURL(audioFileInput.files[0]));
-        const track = audioCtx.createMediaElementSource(audioElement);
-        track.connect(dest);
-        track.connect(audioCtx.destination);
-        finalStream = new MediaStream([
-          ...canvasStream.getVideoTracks(),
-          ...dest.stream.getAudioTracks()
-        ]);
-      }
-
-      let mimeType = 'video/webm;codecs=vp8,opus';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm';
-      }
-
-      mediaRecorder = new MediaRecorder(finalStream, { mimeType });
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data.size > 0) recordedChunks.push(e.data);
-      };
-
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(recordedChunks, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        downloadBtn.style.display = 'block';
-        downloadBtn.onclick = () => {
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'adam-ai-video.webm';
-          a.click();
-        };
-        statusText.textContent = 'वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
-        startBtn.disabled = false;
-      };
-
-      mediaRecorder.start(250);
-
-      let currentIndex = 0;
-      let startTime = performance.now();
-      let isRunning = true;
-
-      function renderLoop(now) {
-        if (!isRunning) return;
-        const elapsed = (now - startTime) / 1000;
-        const zoom = 1 + (elapsed % 8) * 0.015;
-
-        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        grad.addColorStop(0, '#0f172a');
-        grad.addColorStop(1, '#1e293b');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const img = sceneImages[currentIndex];
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
     
