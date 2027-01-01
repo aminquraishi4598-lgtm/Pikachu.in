@@ -3,81 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Video Studio</title>
+<title>Clean Hindi Voice & Video Studio</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;padding:12px;background:#070b14;color:#fff;display:flex;justify-content:center}
-.box{width:100%;max-width:650px;background:#111827;padding:16px;border-radius:14px}
-h2{margin:0 0 10px;color:#38bdf8;text-align:center}
-label{display:block;margin:10px 0 4px;font-size:.85rem;color:#cbd5e1}
+.box{width:100%;max-width:650px;background:#111827;padding:16px;border-radius:14px;border:1px solid #1f2937}
+h2{margin:0 0 6px;color:#38bdf8;text-align:center;font-size:1.3rem}
+p.sub{margin:0 0 12px;color:#9ca3af;text-align:center;font-size:.82rem}
+label{display:block;margin:10px 0 4px;font-size:.85rem;color:#cbd5e1;font-weight:600}
 input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #374151;background:#070b14;color:#fff;font-size:.95rem}
-textarea{min-height:110px}
-button{width:100%;padding:14px;margin-top:12px;border:none;border-radius:9px;font-size:1rem;font-weight:700;cursor:pointer;background:#2563eb;color:#fff}
-button:disabled{background:#374151}
+textarea{min-height:120px;line-height:1.5}
+button{width:100%;padding:14px;margin-top:12px;border:none;border-radius:9px;font-size:1rem;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff}
+button:disabled{background:#374151;cursor:not-allowed}
 #dlBtn{background:#16a34a;display:none}
-.msg{margin-top:10px;padding:8px;background:#000;border-radius:8px;color:#fbbf24;text-align:center;font-size:.9rem}
-canvas{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin-top:10px;border:1px solid #374151}
+.msg{margin-top:10px;padding:8px;background:#000;border-radius:8px;color:#fbbf24;text-align:center;font-size:.9rem;font-weight:600}
+canvas{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin-top:10px;border:1px solid #374151;display:block}
 </style>
 </head>
 <body>
 <div class="box">
-<h2>AI Script-to-Video Studio</h2>
-<label>1. Title:</label>
+<h2>HD Hindi Voice &amp; Video Maker</h2>
+<p class="sub">Natural Clear Hindi Voice &bull; No Robot Sound &bull; Auto Video</p>
+
+<label>1. Video Title:</label>
 <input id="tIn" value="अगर न्यूक्लियर पावर प्लांट फट गया तो क्या होगा?">
-<label>2. Script (स्क्रिप्ट यहां पेस्ट करें):</label>
-<textarea id="sIn" placeholder="यहां स्क्रिप्ट पेस्ट करें..."></textarea>
-<label>3. Voice Bass:</label>
-<select id="vIn"><option value="0.72">Adam Deep Male</option><option value="0.95">Normal Voice</option></select>
-<label>4. (Optional) Photos / MP3:</label>
-<input type="file" id="imgIn" accept="image/*" multiple style="margin-bottom:6px">
-<input type="file" id="audIn" accept="audio/*">
-<button type="button" id="goBtn">Generate Video</button>
-<div class="msg" id="msg">Ready. Paste script and click Generate.</div>
+
+<label>2. अपनी हिंदी स्क्रिप्ट यहां पेस्ट करें:</label>
+<textarea id="sIn" placeholder="यहां अपनी हिंदी स्क्रिप्ट पेस्ट करें..."></textarea>
+
+<label>3. भाषा (Language):</label>
+<select id="lIn">
+  <option value="hi" selected>Hindi (शुद्ध और साफ हिंदी आवाज)</option>
+  <option value="en">English (अंग्रेजी आवाज)</option>
+</select>
+
+<label>4. (वैकल्पिक) वीडियो के लिए अपनी फोटो चुनें:</label>
+<input type="file" id="imgIn" accept="image/*" multiple>
+
+<button type="button" id="goBtn">▶ Generate Clean Voice &amp; Video</button>
+<div class="msg" id="msg">तैयार है। स्क्रिप्ट पेस्ट करके बटन दबाएं।</div>
 <canvas id="cv" width="1280" height="720"></canvas>
-<button type="button" id="dlBtn">Download Video</button>
+<button type="button" id="dlBtn">⬇ Download Video (.webm)</button>
 </div>
+
 <script>
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),imgs=[],vs=[];
-function getV(){if(window.speechSynthesis)vs=speechSynthesis.getVoices();}
-getV();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=getV;
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),imgs=[];
+
 document.getElementById('imgIn').onchange=async function(e){
-imgs=[];for(var f of e.target.files){var i=new Image();i.src=URL.createObjectURL(f);await new Promise(r=>{i.onload=r;i.onerror=r;});if(i.width>0)imgs.push(i);}
-document.getElementById('msg').textContent=imgs.length+' photos added';
+  imgs=[];
+  for(var f of e.target.files){
+    var i=new Image();
+    i.src=URL.createObjectURL(f);
+    await new Promise(r=>{i.onload=r;i.onerror=r;});
+    if(i.width>0)imgs.push(i);
+  }
+  document.getElementById('msg').textContent=imgs.length+' फोटो जुड़ गई हैं।';
 };
+
 function draw(t,idx,txt){
-var g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#090d16');g.addColorStop(1,'#1e3a8a');
-ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
-if(imgs.length>0){var im=imgs[idx%imgs.length],sc=Math.max(1280/im.width,720/im.height)*(1+(t%5000)/300000);ctx.drawImage(im,(1280-im.width*sc)/2,(720-im.height*sc)/2,im.width*sc,im.height*sc);}
-else{for(var b=-8;b<=8;b++){var h=20+Math.abs(Math.sin(t/150+b))*60;ctx.fillStyle='#38bdf8';ctx.fillRect(640+b*22-6,310-h/2,12,h);}}
-ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,1280,60);
-ctx.fillStyle='#38bdf8';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
-ctx.fillText(document.getElementById('tIn').value,640,40);
-if(txt){ctx.fillStyle='rgba(0,0,0,0.8)';ctx.fillRect(50,560,1180,120);ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';
-var w=txt.split(' '),l='',y=605;for(var i=0;i<w.length;i++){if(ctx.measureText(l+w[i]).width>1120){ctx.fillText(l,640,y);l='';y+=38;}l+=w[i]+' ';}ctx.fillText(l,640,y);}
+  var g=ctx.createLinearGradient(0,0,1280,720);
+  g.addColorStop(0,'#090d16');g.addColorStop(1,'#1e3a8a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+
+  if(imgs.length>0){
+    var im=imgs[idx%imgs.length];
+    var sc=Math.max(1280/im.width,720/im.height)*(1+(t%5000)/300000);
+    ctx.drawImage(im,(1280-im.width*sc)/2,(720-im.height*sc)/2,im.width*sc,im.height*sc);
+  }else{
+    for(var b=-8;b<=8;b++){
+      var h=20+Math.abs(Math.sin(t/140+b))*65;
+      ctx.fillStyle='#38bdf8';
+      ctx.fillRect(640+b*22-6,310-h/2,12,h);
+    }
+  }
+
+  ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(0,0,1280,60);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
+  ctx.fillText(document.getElementById('tIn').value,640,40);
+
+  if(txt){
+    ctx.fillStyle='rgba(0,0,0,0.82)';ctx.fillRect(50,555,1180,125);
+    ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';
+    var w=txt.split(' '),l='',y=600;
+    for(var i=0;i<w.length;i++){
+      if(ctx.measureText(l+w[i]).width>1120){ctx.fillText(l,640,y);l='';y+=38;}
+      l+=w[i]+' ';
+    }
+    ctx.fillText(l,640,y);
+  }
 }
-draw(0,0,'Studio Active');
+draw(0,0,'HD Hindi Studio Ready');
+
+function splitLines(text){
+  var raw=text.replace(/([।.?!,])/g,'$1|').split('|').map(s=>s.trim()).filter(Boolean);
+  var out=[];
+  for(var s of raw){
+    if(s.length<=150){out.push(s);}
+    else{
+      var words=s.split(' '),cur='';
+      for(var w of words){
+        if((cur+w).length>140){out.push(cur.trim());cur=w+' ';}
+        else cur+=w+' ';
+      }
+      if(cur.trim())out.push(cur.trim());
+    }
+  }
+  return out;
+}
+
 document.getElementById('goBtn').onclick=async function(){
-var msg=document.getElementById('msg'),btn=this,dl=document.getElementById('dlBtn'),txt=document.getElementById('sIn').value.trim();
-if(!txt){msg.textContent='⚠️ पहले स्क्रिप्ट पेस्ट करें!';return;}
-if(window.speechSynthesis)speechSynthesis.cancel();
-var lines=txt.replace(/([।.?!])/g,'$1|').split('|').map(s=>s.trim()).filter(Boolean);
-btn.disabled=true;dl.style.display='none';
-var rec=null,chunks=[],aud=null,af=document.getElementById('audIn').files[0];
-if(cv.captureStream&&window.MediaRecorder){
-var st=cv.captureStream(25);
-if(af){var ac=new(window.AudioContext||window.webkitAudioContext)(),ds=ac.createMediaStreamDestination();aud=new Audio(URL.createObjectURL(af));var sr=ac.createMediaElementSource(aud);sr.connect(ds);sr.connect(ac.destination);st=new MediaStream(st.getVideoTracks().concat(ds.stream.getAudioTracks()));}
-rec=new MediaRecorder(st);rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
-rec.onstop=()=>{var u=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));dl.style.display='block';dl.onclick=()=>{var a=document.createElement('a');a.href=u;a.download='video.webm';a.click();};msg.textContent='✅ Done! Click Download.';btn.disabled=false;};
-rec.start(250);
-}
-var idx=0,run=true;(function loop(t){if(!run)return;draw(t,idx,lines[idx]||'');requestAnimationFrame(loop);})(0);
-if(aud){await aud.play();var d=await new Promise(r=>{aud.onloadedmetadata=()=>r(aud.duration||lines.length*3);setTimeout(()=>r(lines.length*3),1500);});
-for(var i=0;i<lines.length;i++){idx=i;msg.textContent='Scene '+(i+1)+'/'+lines.length;await new Promise(r=>setTimeout(r,(d/lines.length)*1000));}aud.pause();
-}else{var p=parseFloat(document.getElementById('vIn').value);
-for(var i=0;i<lines.length;i++){idx=i;msg.textContent='Scene '+(i+1)+'/'+lines.length;
-await new Promise(r=>{var ok=0,fn=()=>{if(!ok){ok=1;r();}};if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(lines[i]);var hv=vs.find(v=>v.lang.toLowerCase().includes('hi'));if(hv)u.voice=hv;u.pitch=p;u.rate=0.95;u.onend=fn;u.onerror=fn;speechSynthesis.speak(u);}setTimeout(fn,Math.max(2500,lines[i].length*80));});
-}}
-run=false;if(rec)rec.stop();else{msg.textContent='✅ Finished!';btn.disabled=false;}
+  var msg=document.getElementById('msg'),btn=this,dl=document.getElementById('dlBtn');
+  var txt=document.getElementById('sIn').value.trim();
+  var lang=document.getElementById('lIn').value;
+  if(!txt){msg.textContent='⚠️ पहले स्क्रिप्ट पेस्ट करें!';return;}
+
+  var lines=splitLines(txt);
+  btn.disabled=true;dl.style.display='none';
+
+  var ac=new(window.AudioContext||window.webkitAudioContext)();
+  var dest=ac.createMediaStreamDestination();
+  var st=cv.captureStream(25);
+  var mix=new MediaStream(st.getVideoTracks().concat(dest.stream.getAudioTracks()));
+
+  var chunks=[],rec=new MediaRecorder(mix);
+  rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+  rec.onstop=()=>{
+    var u=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+    dl.style.display='block';
+    dl.onclick=()=>{var a=document.createElement('a');a.href=u;a.download='clean-hindi-video.webm';a.click();};
+    msg.textContent='✅ साफ आवाज और वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
+    btn.disabled=false;
+  };
+  rec.start(250);
+
+  var idx=0,run=true;
+  (function loop(t){if(!run)return;draw(t,idx,lines[idx]||'');requestAnimationFrame(loop);})(0);
+
+  for(var i=0;i<lines.length;i++){
+    idx=i;
+    msg.textContent='🎙️ साफ आवाज रिकॉर्ड हो रही है: लाइन '+(i+1)+' / '+lines.length;
+    await new Promise(resolve=>{
+      var a=new Audio();
+      a.crossOrigin='anonymous';
+      a.src='https://google.com(lines[i]);
+      try{
+        var src=ac.createMediaElementSource(a);
+        src.connect(dest);
+        src.connect(ac.destination);
+      }catch(e){}
+      var done=false;
+      var finish=()=>{if(!done){done=true;setTimeout(resolve,250);}};
+      a.onended=finish;
+      a.onerror=()=>{
+        if(window.speechSynthesis){
+          var u=new SpeechSynthesisUtterance(lines[i]);
+          u.lang=lang==='hi'?'hi-IN':'en-US';
+          u.rate=0.92;
+          u.onend=finish;
+          u.onerror=finish;
+          speechSynthesis.speak(u);
+        }else finish();
+      };
+      a.play().catch(()=>a.onerror());
+      setTimeout(finish,12000);
+    });
+  }
+
+  run=false;
+  rec.stop();
 };
 </script>
 </body>
