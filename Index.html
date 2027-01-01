@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Script to Video Maker - Technolog</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: #0f172a; color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .container {
+      width: 100%; max-width: 680px; background: #1e293b;
+      padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; color: #38bdf8; text-align: center; }
+    p.sub { font-size: 0.85rem; color: #94a3b8; text-align: center; margin: 0 0 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 12px 0 6px; color: #e2e8f0; }
+    textarea, select, input[type="file"] {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155;
+      background: #0f172a; color: #f8fafc; font-size: 0.95rem;
+    }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row > div { flex: 1; min-width: 140px; }
+    button {
+      width: 100%; padding: 13px; margin-top: 16px; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    #startBtn { background: #0284c7; color: #fff; }
+    #startBtn:hover { background: #0369a1; }
+    #startBtn:disabled { background: #475569; cursor: not-allowed; }
+    #downloadBtn { background: #16a34a; color: #fff; display: none; }
+    .canvas-wrap {
+      margin-top: 18px; width: 100%; aspect-ratio: 16/9; background: #000;
+      border-radius: 10px; overflow: hidden; border: 2px solid #334155;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .status {
+      margin-top: 10px; font-size: 0.85rem; color: #fbbf24; text-align: center; min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Free AI Script-to-Video Maker</h1>
+    <p class="sub">No Login • No Watermark • Unlimited Videos</p>
+
+    <label>1. अपनी हिंदी या अंग्रेजी स्क्रिप्ट यहां पेस्ट करें:</label>
+    <textarea id="scriptInput" placeholder="यहां अपनी वीडियो की स्क्रिप्ट लिखें या पेस्ट करें..."></textarea>
+
+    <label>2. वीडियो के लिए इमेज चुनें (3 से 6 फोटो चुन सकते हैं):</label>
+    <input type="file" id="imageInput" accept="image/*" multiple />
+
+    <div class="row">
+      <div>
+        <label>3. आवाज (Voice) चुनें:</label>
+        <select id="voiceSelect"></select>
+      </div>
+      <div>
+        <label>4. बोलने की रफ्तार (Speed):</label>
+        <select id="rateSelect">
+          <option value="0.9">थोड़ा धीमा (0.9x)</option>
+          <option value="1.0" selected>सामान्य (1.0x)</option>
+          <option value="1.15">थोड़ा तेज़ (1.15x)</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="startBtn">▶ वीडियो बनाएं (Generate Video)</button>
+    <div class="status" id="statusText">तैयार है। स्क्रिप्ट और इमेज डालकर बटन दबाएं।</div>
+
+    <div class="canvas-wrap">
+      <canvas id="videoCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <button id="downloadBtn">⬇ वीडियो डाउनलोड करें (Download Video)</button>
+  </div>
+
+  <script>
+    const scriptInput = document.getElementById('scriptInput');
+    const imageInput = document.getElementById('imageInput');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const rateSelect = document.getElementById('rateSelect');
+    const startBtn = document.getElementById('startBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const statusText = document.getElementById('statusText');
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let voices = [];
+    let loadedImages = [];
+    let recordedChunks = [];
+    let mediaRecorder;
+
+    function populateVoices() {
+      voices = speechSynthesis.getVoices();
+      voiceSelect.innerHTML = '';
+      const sorted = [...voices].sort((a, b) => {
+        const aHi = a.lang.includes('hi') ? -1 : 1;
+        const bHi = b.lang.includes('hi') ? -1 : 1;
+        return aHi - bHi;
+      });
+      sorted.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+    }
+    populateVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    imageInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      loadedImages = [];
+      for (const file of files) {
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        await new Promise((res) => (img.onload = res));
+        loadedImages.push(img);
+      }
+      statusText.textContent = `${loadedImages.length} इमेज लोड हो गई हैं।`;
+    });
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = context.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      const boxHeight = lines.length * lineHeight + 24;
+      const boxY = y - boxHeight + 16;
+      context.fillStyle = 'rgba(0, 0, 0, 0.72)';
+      context.fillRect(60, boxY, canvas.width - 120, boxHeight);
+
+      context.fillStyle = '#ffffff';
+      lines.forEach((l, i) => {
+        context.fillText(l, x, boxY + 34 + i * lineHeight);
+      });
+    }
+
+    startBtn.addEventListener('click', () => {
+      const text = scriptInput.value.trim();
+      if (!text) {
+        alert('कृपया पहले स्क्रिप्ट पेस्ट करें!');
+        return;
+      }
+
+      const sentences = text
+        .split(/(?<=[।.?!])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+
+      startBtn.disabled = true;
+      downloadBtn.style.display = 'none';
+      recordedChunks = [];
+
+      const stream = canvas.captureStream(30);
+      mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        downloadBtn.style.display = 'block';
+        downloadBtn.onclick = () => {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'technolog-video.webm';
+          a.click();
+        };
+        statusText.textContent = '✅ वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
+        startBtn.disabled = false;
+      };
+
+      mediaRecorder.start();
+
+      let currentIndex = 0;
+      let startTime = performance.now();
+      let isRunning = true;
+
+      function renderLoop(now) {
+        if (!isRunning) return;
+        const elapsed = (now - startTime) / 1000;
+        const zoom = 1 + (elapsed % 8) * 0.015;
+
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (loadedImages.length > 0) {
+          const img = loadedImages[currentIndex % loadedImages.length];
+          const iw = img.width * zoom;
+          const ih = img.height * zoom;
+          const scale = Math.max(canvas.width / img.width, canvas.height / img.height) * zoom;
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+        }
+
+        const currentSentence = sentences[currentIndex] || '';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.textAlign = 'center';
+        wrapText(ctx, currentSentence, canvas.width / 2, canvas.height - 40, canvas.width - 180, 40);
+
+        requestAnimationFrame(renderLoop);
+      }
+      requestAnimationFrame(renderLoop);
+
+      function speakNext() {
+        if (currentIndex >= sentences.length) {
+          isRunning = false;
+          mediaRecorder.stop();
+          return;
+        }
+        statusText.textContent = `सीन ${currentIndex + 1} / ${sentences.length} बन रहा है...`;
+        const utter = new SpeechSynthesisUtterance(sentences[currentIndex]);
+        const chosenVoice = voices.find((v) => v.name === voiceSelect.value);
+        if (chosenVoice) utter.voice = chosenVoice;
+        utter.rate = parseFloat(rateSelect.value);
+
+        utter.onend = () => {
+          currentIndex++;
+          speakNext();
+        };
+        speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    });
+  </script>
+</body>
+</html>
