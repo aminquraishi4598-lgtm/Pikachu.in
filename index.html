@@ -3,84 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Script to Video Maker - Technolog</title>
+  <title>1-Click AI Script to Video Maker</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; padding: 16px; background: #0f172a; color: #f8fafc;
+      margin: 0; padding: 16px; background: #090d16; color: #f8fafc;
       display: flex; flex-direction: column; align-items: center;
     }
     .container {
-      width: 100%; max-width: 680px; background: #1e293b;
-      padding: 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      width: 100%; max-width: 700px; background: #131c31;
+      padding: 20px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      border: 1px solid #1e293b;
     }
-    h1 { font-size: 1.4rem; margin: 0 0 6px; color: #38bdf8; text-align: center; }
+    h1 { font-size: 1.45rem; margin: 0 0 6px; color: #38bdf8; text-align: center; }
     p.sub { font-size: 0.85rem; color: #94a3b8; text-align: center; margin: 0 0 18px; }
     label { display: block; font-size: 0.9rem; font-weight: 600; margin: 12px 0 6px; color: #e2e8f0; }
-    textarea, select, input[type="file"] {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155;
-      background: #0f172a; color: #f8fafc; font-size: 0.95rem;
+    textarea, select, input[type="text"] {
+      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #334155;
+      background: #090d16; color: #f8fafc; font-size: 0.95rem;
     }
-    textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row > div { flex: 1; min-width: 140px; }
     button {
-      width: 100%; padding: 13px; margin-top: 16px; border: none; border-radius: 10px;
+      width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 10px;
       font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    #startBtn { background: #0284c7; color: #fff; }
-    #startBtn:hover { background: #0369a1; }
-    #startBtn:disabled { background: #475569; cursor: not-allowed; }
+    #startBtn { background: linear-gradient(90deg, #0284c7, #2563eb); color: #fff; }
+    #startBtn:disabled { background: #334155; cursor: not-allowed; }
     #downloadBtn { background: #16a34a; color: #fff; display: none; }
     .canvas-wrap {
       margin-top: 18px; width: 100%; aspect-ratio: 16/9; background: #000;
-      border-radius: 10px; overflow: hidden; border: 2px solid #334155;
+      border-radius: 12px; overflow: hidden; border: 2px solid #334155;
     }
     canvas { width: 100%; height: 100%; display: block; }
     .status {
-      margin-top: 10px; font-size: 0.85rem; color: #fbbf24; text-align: center; min-height: 20px;
+      margin-top: 12px; font-size: 0.88rem; color: #fbbf24; text-align: center; min-height: 22px;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🎬 Free AI Script-to-Video Maker</h1>
-    <p class="sub">No Login • No Watermark • Unlimited Videos</p>
+    <h1>1-Click AI Script-to-Video Maker</h1>
+    <p class="sub">Just Paste Script &bull; Auto AI Visuals &bull; Auto Voiceover &bull; No Watermark</p>
 
-    <label>1. अपनी हिंदी या अंग्रेजी स्क्रिप्ट यहां पेस्ट करें:</label>
-    <textarea id="scriptInput" placeholder="यहां अपनी वीडियो की स्क्रिप्ट लिखें या पेस्ट करें..."></textarea>
+    <label>1. Video Topic (अंग्रेजी में 2-3 शब्द लिखें ताकि सही AI इमेज बने):</label>
+    <input type="text" id="topicInput" value="nuclear power plant 3d realistic documentary" />
 
-    <label>2. वीडियो के लिए इमेज चुनें (3 से 6 फोटो चुन सकते हैं):</label>
-    <input type="file" id="imageInput" accept="image/*" multiple />
+    <label>2. अपनी पूरी हिंदी या अंग्रेजी स्क्रिप्ट यहां पेस्ट करें:</label>
+    <textarea id="scriptInput" placeholder="यहां अपनी वीडियो की स्क्रिप्ट पेस्ट करें..."></textarea>
 
     <div class="row">
       <div>
-        <label>3. आवाज (Voice) चुनें:</label>
+        <label>3. आवाज (Voice):</label>
         <select id="voiceSelect"></select>
       </div>
       <div>
-        <label>4. बोलने की रफ्तार (Speed):</label>
+        <label>4. रफ्तार (Speed):</label>
         <select id="rateSelect">
-          <option value="0.9">थोड़ा धीमा (0.9x)</option>
-          <option value="1.0" selected>सामान्य (1.0x)</option>
-          <option value="1.15">थोड़ा तेज़ (1.15x)</option>
+          <option value="0.9">Slow (0.9x)</option>
+          <option value="1.0" selected>Normal (1.0x)</option>
+          <option value="1.15">Fast (1.15x)</option>
         </select>
       </div>
     </div>
 
-    <button id="startBtn">▶ वीडियो बनाएं (Generate Video)</button>
-    <div class="status" id="statusText">तैयार है। स्क्रिप्ट और इमेज डालकर बटन दबाएं।</div>
+    <button id="startBtn">1-Click Generate Full Video</button>
+    <div class="status" id="statusText">तैयार है। स्क्रिप्ट पेस्ट करें और बटन दबाएं।</div>
 
     <div class="canvas-wrap">
       <canvas id="videoCanvas" width="1280" height="720"></canvas>
     </div>
 
-    <button id="downloadBtn">⬇ वीडियो डाउनलोड करें (Download Video)</button>
+    <button id="downloadBtn">Download Video (.webm)</button>
   </div>
 
   <script>
+    const topicInput = document.getElementById('topicInput');
     const scriptInput = document.getElementById('scriptInput');
-    const imageInput = document.getElementById('imageInput');
     const voiceSelect = document.getElementById('voiceSelect');
     const rateSelect = document.getElementById('rateSelect');
     const startBtn = document.getElementById('startBtn');
@@ -90,7 +91,6 @@
     const ctx = canvas.getContext('2d');
 
     let voices = [];
-    let loadedImages = [];
     let recordedChunks = [];
     let mediaRecorder;
 
@@ -105,7 +105,7 @@
       sorted.forEach((v) => {
         const opt = document.createElement('option');
         opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
+        opt.textContent = v.name + ' (' + v.lang + ')';
         voiceSelect.appendChild(opt);
       });
     }
@@ -114,17 +114,16 @@
       speechSynthesis.onvoiceschanged = populateVoices;
     }
 
-    imageInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files);
-      loadedImages = [];
-      for (const file of files) {
+    function loadSceneImage(promptText, seed) {
+      return new Promise((resolve) => {
         const img = new Image();
-        img.src = URL.createObjectURL(file);
-        await new Promise((res) => (img.onload = res));
-        loadedImages.push(img);
-      }
-      statusText.textContent = `${loadedImages.length} इमेज लोड हो गई हैं।`;
-    });
+        img.crossOrigin = 'anonymous';
+        const encoded = encodeURIComponent(promptText + ', cinematic 3d render, ultra detailed, dramatic lighting, scene ' + seed);
+        img.src = 'https://pollinations.ai' + encoded + '?width=1280&height=720&nologo=true&seed=' + seed;
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+      });
+    }
 
     function wrapText(context, text, x, y, maxWidth, lineHeight) {
       const words = text.split(' ');
@@ -144,7 +143,7 @@
 
       const boxHeight = lines.length * lineHeight + 24;
       const boxY = y - boxHeight + 16;
-      context.fillStyle = 'rgba(0, 0, 0, 0.72)';
+      context.fillStyle = 'rgba(0, 0, 0, 0.75)';
       context.fillRect(60, boxY, canvas.width - 120, boxHeight);
 
       context.fillStyle = '#ffffff';
@@ -153,10 +152,11 @@
       });
     }
 
-    startBtn.addEventListener('click', () => {
+    startBtn.addEventListener('click', async () => {
       const text = scriptInput.value.trim();
+      const topic = topicInput.value.trim() || 'science technology 3d animation';
       if (!text) {
-        alert('कृपया पहले स्क्रिप्ट पेस्ट करें!');
+        alert('कृपया पहले अपनी स्क्रिप्ट पेस्ट करें!');
         return;
       }
 
@@ -168,6 +168,13 @@
       startBtn.disabled = true;
       downloadBtn.style.display = 'none';
       recordedChunks = [];
+
+      const sceneImages = [];
+      for (let i = 0; i < sentences.length; i++) {
+        statusText.textContent = 'AI विजुअल तैयार हो रहा है: सीन ' + (i + 1) + ' / ' + sentences.length + '...';
+        const img = await loadSceneImage(topic, i + 101);
+        sceneImages.push(img);
+      }
 
       const stream = canvas.captureStream(30);
       mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
@@ -183,10 +190,10 @@
         downloadBtn.onclick = () => {
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'technolog-video.webm';
+          a.download = 'ai-video-technolog.webm';
           a.click();
         };
-        statusText.textContent = '✅ वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
+        statusText.textContent = 'पूरा वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
         startBtn.disabled = false;
       };
 
@@ -201,13 +208,14 @@
         const elapsed = (now - startTime) / 1000;
         const zoom = 1 + (elapsed % 8) * 0.015;
 
-        ctx.fillStyle = '#090d16';
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        if (loadedImages.length > 0) {
-          const img = loadedImages[currentIndex % loadedImages.length];
-          const iw = img.width * zoom;
-          const ih = img.height * zoom;
+        const img = sceneImages[currentIndex];
+        if (img) {
           const scale = Math.max(canvas.width / img.width, canvas.height / img.height) * zoom;
           const w = img.width * scale;
           const h = img.height * scale;
@@ -229,7 +237,7 @@
           mediaRecorder.stop();
           return;
         }
-        statusText.textContent = `सीन ${currentIndex + 1} / ${sentences.length} बन रहा है...`;
+        statusText.textContent = 'वीडियो रिकॉर्ड हो रहा है: सीन ' + (currentIndex + 1) + ' / ' + sentences.length + '...';
         const utter = new SpeechSynthesisUtterance(sentences[currentIndex]);
         const chosenVoice = voices.find((v) => v.name === voiceSelect.value);
         if (chosenVoice) utter.voice = chosenVoice;
