@@ -1,177 +1,220 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clean Hindi Voice & Video Studio</title>
-<style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;padding:12px;background:#070b14;color:#fff;display:flex;justify-content:center}
-.box{width:100%;max-width:650px;background:#111827;padding:16px;border-radius:14px;border:1px solid #1f2937}
-h2{margin:0 0 6px;color:#38bdf8;text-align:center;font-size:1.3rem}
-p.sub{margin:0 0 12px;color:#9ca3af;text-align:center;font-size:.82rem}
-label{display:block;margin:10px 0 4px;font-size:.85rem;color:#cbd5e1;font-weight:600}
-input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #374151;background:#070b14;color:#fff;font-size:.95rem}
-textarea{min-height:120px;line-height:1.5}
-button{width:100%;padding:14px;margin-top:12px;border:none;border-radius:9px;font-size:1rem;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff}
-button:disabled{background:#374151;cursor:not-allowed}
-#dlBtn{background:#16a34a;display:none}
-.msg{margin-top:10px;padding:8px;background:#000;border-radius:8px;color:#fbbf24;text-align:center;font-size:.9rem;font-weight:600}
-canvas{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin-top:10px;border:1px solid #374151;display:block}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pikachu AI Studio - फ्री हिंदी AI वॉइस जनरेटर</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #060913;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: #111827;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: #38bdf8;
+      text-align: center;
+    }
+    .sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: #e5e7eb;
+    }
+    textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #060913;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .row > div {
+      flex: 1;
+      min-width: 150px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #generateBtn {
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #fff;
+    }
+    #generateBtn:disabled {
+      background: #374151;
+      cursor: not-allowed;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 16px;
+      background: #0b1120;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      display: none;
+    }
+    audio {
+      width: 100%;
+      margin-top: 8px;
+    }
+    #downloadBtn {
+      background: #16a34a;
+      color: #fff;
+      margin-top: 12px;
+    }
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      font-weight: 600;
+      min-height: 22px;
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-<h2>HD Hindi Voice &amp; Video Maker</h2>
-<p class="sub">Natural Clear Hindi Voice &bull; No Robot Sound &bull; Auto Video</p>
+  <div class="card">
+    <h1>Pikachu AI Voice Studio</h1>
+    <p class="sub">असली Neural AI आवाज़ &bull; कहानी और फैक्ट्स के लिए &bull; फ्री MP3 डाउनलोड</p>
 
-<label>1. Video Title:</label>
-<input id="tIn" value="अगर न्यूक्लियर पावर प्लांट फट गया तो क्या होगा?">
+    <label for="scriptInput">1. अपनी हिंदी स्क्रिप्ट यहाँ लिखें या पेस्ट करें:</label>
+    <textarea id="scriptInput" placeholder="यहाँ अपनी कहानी या वीडियो की स्क्रिप्ट लिखें... जैसे: क्या आपको पता है कि अंतरिक्ष में कोई आवाज़ सुनाई नहीं देती?"></textarea>
 
-<label>2. अपनी हिंदी स्क्रिप्ट यहां पेस्ट करें:</label>
-<textarea id="sIn" placeholder="यहां अपनी हिंदी स्क्रिप्ट पेस्ट करें..."></textarea>
+    <div class="row">
+      <div>
+        <label for="voiceSelect">2. AI आवाज़ चुनें:</label>
+        <select id="voiceSelect">
+          <option value="hi-IN-MadhurNeural" selected>मधुर (भारी और गंभीर पुरुष आवाज़ - बेस्ट)</option>
+          <option value="hi-IN-SwaraNeural">स्वरा (साफ़ महिला आवाज़)</option>
+          <option value="en-US-ChristopherNeural">Christopher (अंग्रेजी भारी आवाज़)</option>
+          <option value="en-US-GuyNeural">Guy (अंग्रेजी डॉक्यूमेंट्री आवाज़)</option>
+        </select>
+      </div>
+      <div>
+        <label for="pitchSelect">3. आवाज़ का भारीपन (Bass):</label>
+        <select id="pitchSelect">
+          <option value="-12Hz" selected>अति भारी (Deep Storyteller)</option>
+          <option value="-6Hz">हल्का भारी (Natural Deep)</option>
+          <option value="+0Hz">सामान्य (Normal)</option>
+        </select>
+      </div>
+      <div>
+        <label for="rateSelect">4. बोलने की रफ़्तार (Speed):</label>
+        <select id="rateSelect">
+          <option value="-10%">थोड़ा धीमा (कहानी के लिए बेस्ट)</option>
+          <option value="+0%" selected>सामान्य रफ़्तार (Normal)</option>
+          <option value="+10%">थोड़ा तेज़</option>
+        </select>
+      </div>
+    </div>
 
-<label>3. भाषा (Language):</label>
-<select id="lIn">
-  <option value="hi" selected>Hindi (शुद्ध और साफ हिंदी आवाज)</option>
-  <option value="en">English (अंग्रेजी आवाज)</option>
-</select>
+    <button id="generateBtn">असली AI आवाज़ बनाएं</button>
+    <div class="status" id="statusText">स्क्रिप्ट लिखकर बटन दबाएं।</div>
 
-<label>4. (वैकल्पिक) वीडियो के लिए अपनी फोटो चुनें:</label>
-<input type="file" id="imgIn" accept="image/*" multiple>
+    <div class="result-box" id="resultBox">
+      <div style="font-size: 0.9rem; color: #38bdf8; font-weight: 600;">आपकी AI ऑडियो तैयार है:</div>
+      <audio id="audioPlayer" controls></audio>
+      <button id="downloadBtn">MP3 फाइल डाउनलोड करें</button>
+    </div>
+  </div>
 
-<button type="button" id="goBtn">▶ Generate Clean Voice &amp; Video</button>
-<div class="msg" id="msg">तैयार है। स्क्रिप्ट पेस्ट करके बटन दबाएं।</div>
-<canvas id="cv" width="1280" height="720"></canvas>
-<button type="button" id="dlBtn">⬇ Download Video (.webm)</button>
-</div>
+  <script type="module">
+    import { EdgeTTS } from 'https://cdn.jsdelivr.net/npm/edge-tts-universal/dist/browser.js';
 
-<script>
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),imgs=[];
+    const scriptInput = document.getElementById('scriptInput');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const pitchSelect = document.getElementById('pitchSelect');
+    const rateSelect = document.getElementById('rateSelect');
+    const generateBtn = document.getElementById('generateBtn');
+    const statusText = document.getElementById('statusText');
+    const resultBox = document.getElementById('resultBox');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const downloadBtn = document.getElementById('downloadBtn');
 
-document.getElementById('imgIn').onchange=async function(e){
-  imgs=[];
-  for(var f of e.target.files){
-    var i=new Image();
-    i.src=URL.createObjectURL(f);
-    await new Promise(r=>{i.onload=r;i.onerror=r;});
-    if(i.width>0)imgs.push(i);
-  }
-  document.getElementById('msg').textContent=imgs.length+' फोटो जुड़ गई हैं।';
-};
+    let currentAudioUrl = null;
 
-function draw(t,idx,txt){
-  var g=ctx.createLinearGradient(0,0,1280,720);
-  g.addColorStop(0,'#090d16');g.addColorStop(1,'#1e3a8a');
-  ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
-
-  if(imgs.length>0){
-    var im=imgs[idx%imgs.length];
-    var sc=Math.max(1280/im.width,720/im.height)*(1+(t%5000)/300000);
-    ctx.drawImage(im,(1280-im.width*sc)/2,(720-im.height*sc)/2,im.width*sc,im.height*sc);
-  }else{
-    for(var b=-8;b<=8;b++){
-      var h=20+Math.abs(Math.sin(t/140+b))*65;
-      ctx.fillStyle='#38bdf8';
-      ctx.fillRect(640+b*22-6,310-h/2,12,h);
-    }
-  }
-
-  ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(0,0,1280,60);
-  ctx.fillStyle='#38bdf8';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
-  ctx.fillText(document.getElementById('tIn').value,640,40);
-
-  if(txt){
-    ctx.fillStyle='rgba(0,0,0,0.82)';ctx.fillRect(50,555,1180,125);
-    ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';
-    var w=txt.split(' '),l='',y=600;
-    for(var i=0;i<w.length;i++){
-      if(ctx.measureText(l+w[i]).width>1120){ctx.fillText(l,640,y);l='';y+=38;}
-      l+=w[i]+' ';
-    }
-    ctx.fillText(l,640,y);
-  }
-}
-draw(0,0,'HD Hindi Studio Ready');
-
-function splitLines(text){
-  var raw=text.replace(/([।.?!,])/g,'$1|').split('|').map(s=>s.trim()).filter(Boolean);
-  var out=[];
-  for(var s of raw){
-    if(s.length<=150){out.push(s);}
-    else{
-      var words=s.split(' '),cur='';
-      for(var w of words){
-        if((cur+w).length>140){out.push(cur.trim());cur=w+' ';}
-        else cur+=w+' ';
+    generateBtn.addEventListener('click', async () => {
+      const text = scriptInput.value.trim();
+      if (!text) {
+        statusText.textContent = 'कृपया पहले कोई हिंदी या अंग्रेजी स्क्रिप्ट लिखें!';
+        return;
       }
-      if(cur.trim())out.push(cur.trim());
-    }
-  }
-  return out;
-}
 
-document.getElementById('goBtn').onclick=async function(){
-  var msg=document.getElementById('msg'),btn=this,dl=document.getElementById('dlBtn');
-  var txt=document.getElementById('sIn').value.trim();
-  var lang=document.getElementById('lIn').value;
-  if(!txt){msg.textContent='⚠️ पहले स्क्रिप्ट पेस्ट करें!';return;}
+      generateBtn.disabled = true;
+      resultBox.style.display = 'none';
+      statusText.textContent = 'AI सर्वर से असली आवाज़ तैयार हो रही है, कृपया 2-3 सेकंड रुकें...';
 
-  var lines=splitLines(txt);
-  btn.disabled=true;dl.style.display='none';
+      try {
+        const tts = new EdgeTTS(text, voiceSelect.value, {
+          pitch: pitchSelect.value,
+          rate: rateSelect.value
+        });
 
-  var ac=new(window.AudioContext||window.webkitAudioContext)();
-  var dest=ac.createMediaStreamDestination();
-  var st=cv.captureStream(25);
-  var mix=new MediaStream(st.getVideoTracks().concat(dest.stream.getAudioTracks()));
+        const result = await tts.synthesize();
+        const audioBlob = new Blob([await result.audio.arrayBuffer()], { type: 'audio/mpeg' });
 
-  var chunks=[],rec=new MediaRecorder(mix);
-  rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
-  rec.onstop=()=>{
-    var u=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
-    dl.style.display='block';
-    dl.onclick=()=>{var a=document.createElement('a');a.href=u;a.download='clean-hindi-video.webm';a.click();};
-    msg.textContent='✅ साफ आवाज और वीडियो तैयार है! नीचे हरे बटन से डाउनलोड करें।';
-    btn.disabled=false;
-  };
-  rec.start(250);
+        if (currentAudioUrl) {
+          URL.revokeObjectURL(currentAudioUrl);
+        }
+        currentAudioUrl = URL.createObjectURL(audioBlob);
 
-  var idx=0,run=true;
-  (function loop(t){if(!run)return;draw(t,idx,lines[idx]||'');requestAnimationFrame(loop);})(0);
+        audioPlayer.src = currentAudioUrl;
+        resultBox.style.display = 'block';
+        statusText.textContent = 'आवाज़ बन गई है! नीचे Play दबाकर सुनें या MP3 डाउनलोड करें।';
+        audioPlayer.play();
 
-  for(var i=0;i<lines.length;i++){
-    idx=i;
-    msg.textContent='🎙️ साफ आवाज रिकॉर्ड हो रही है: लाइन '+(i+1)+' / '+lines.length;
-    await new Promise(resolve=>{
-      var a=new Audio();
-      a.crossOrigin='anonymous';
-      a.src='https://google.com(lines[i]);
-      try{
-        var src=ac.createMediaElementSource(a);
-        src.connect(dest);
-        src.connect(ac.destination);
-      }catch(e){}
-      var done=false;
-      var finish=()=>{if(!done){done=true;setTimeout(resolve,250);}};
-      a.onended=finish;
-      a.onerror=()=>{
-        if(window.speechSynthesis){
-          var u=new SpeechSynthesisUtterance(lines[i]);
-          u.lang=lang==='hi'?'hi-IN':'en-US';
-          u.rate=0.92;
-          u.onend=finish;
-          u.onerror=finish;
-          speechSynthesis.speak(u);
-        }else finish();
-      };
-      a.play().catch(()=>a.onerror());
-      setTimeout(finish,12000);
+        downloadBtn.onclick = () => {
+          const a = document.createElement('a');
+          a.href = currentAudioUrl;
+          a.download = 'pikachu-ai-voice.mp3';
+          a.click();
+        };
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = 'कनेक्शन में दिक्कत आई। कृपया दोबारा बटन दबाएं या इंटरनेट जांचें।';
+      } finally {
+        generateBtn.disabled = false;
+      }
     });
-  }
-
-  run=false;
-  rec.stop();
-};
-</script>
+  </script>
 </body>
 </html>
