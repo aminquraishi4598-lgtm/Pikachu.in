@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pikachu AI Studio - फ्री हिंदी AI वॉइस जनरेटर</title>
+  <title>Pikachu AI Studio - असली AI वॉइस जनरेटर</title>
+  <script src="https://js.puter.com/v2/"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -52,18 +53,9 @@
       font-size: 1rem;
     }
     textarea {
-      min-height: 150px;
+      min-height: 140px;
       resize: vertical;
       line-height: 1.6;
-    }
-    .row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .row > div {
-      flex: 1;
-      min-width: 150px;
     }
     button {
       width: 100%;
@@ -114,41 +106,22 @@
 <body>
   <div class="card">
     <h1>Pikachu AI Voice Studio</h1>
-    <p class="sub">असली Neural AI आवाज़ &bull; कहानी और फैक्ट्स के लिए &bull; फ्री MP3 डाउनलोड</p>
+    <p class="sub">असली AI आवाज़ (OpenAI / ElevenLabs / Neural) &bull; MP3 डाउनलोड</p>
 
-    <label for="scriptInput">1. अपनी हिंदी स्क्रिप्ट यहाँ लिखें या पेस्ट करें:</label>
-    <textarea id="scriptInput" placeholder="यहाँ अपनी कहानी या वीडियो की स्क्रिप्ट लिखें... जैसे: क्या आपको पता है कि अंतरिक्ष में कोई आवाज़ सुनाई नहीं देती?"></textarea>
+    <label for="scriptInput">1. अपनी स्क्रिप्ट यहाँ लिखें या पेस्ट करें:</label>
+    <textarea id="scriptInput" placeholder="यहाँ अपनी हिंदी या अंग्रेजी स्क्रिप्ट लिखें... जैसे: क्या आपको पता है कि अंतरिक्ष में कोई आवाज़ सुनाई नहीं देती?"></textarea>
 
-    <div class="row">
-      <div>
-        <label for="voiceSelect">2. AI आवाज़ चुनें:</label>
-        <select id="voiceSelect">
-          <option value="hi-IN-MadhurNeural" selected>मधुर (भारी और गंभीर पुरुष आवाज़ - बेस्ट)</option>
-          <option value="hi-IN-SwaraNeural">स्वरा (साफ़ महिला आवाज़)</option>
-          <option value="en-US-ChristopherNeural">Christopher (अंग्रेजी भारी आवाज़)</option>
-          <option value="en-US-GuyNeural">Guy (अंग्रेजी डॉक्यूमेंट्री आवाज़)</option>
-        </select>
-      </div>
-      <div>
-        <label for="pitchSelect">3. आवाज़ का भारीपन (Bass):</label>
-        <select id="pitchSelect">
-          <option value="-12Hz" selected>अति भारी (Deep Storyteller)</option>
-          <option value="-6Hz">हल्का भारी (Natural Deep)</option>
-          <option value="+0Hz">सामान्य (Normal)</option>
-        </select>
-      </div>
-      <div>
-        <label for="rateSelect">4. बोलने की रफ़्तार (Speed):</label>
-        <select id="rateSelect">
-          <option value="-10%">थोड़ा धीमा (कहानी के लिए बेस्ट)</option>
-          <option value="+0%" selected>सामान्य रफ़्तार (Normal)</option>
-          <option value="+10%">थोड़ा तेज़</option>
-        </select>
-      </div>
-    </div>
+    <label for="engineSelect">2. AI आवाज़ और स्टाइल चुनें:</label>
+    <select id="engineSelect">
+      <option value="openai-onyx" selected>Onyx - सबसे भारी पुरुष आवाज़ (हिंदी + अंग्रेजी दोनों के लिए बेस्ट)</option>
+      <option value="openai-echo">Echo - गंभीर और शांत पुरुष आवाज़ (कहानी के लिए)</option>
+      <option value="openai-nova">Nova - साफ़ और मधुर महिला आवाज़</option>
+      <option value="aws-kajal">Kajal - भारतीय हिंदी/अंग्रेजी Neural आवाज़</option>
+      <option value="elevenlabs-adam">Adam - ElevenLabs असली भारी आवाज़</option>
+    </select>
 
     <button id="generateBtn">असली AI आवाज़ बनाएं</button>
-    <div class="status" id="statusText">स्क्रिप्ट लिखकर बटन दबाएं।</div>
+    <div class="status" id="statusText">तैयार है। स्क्रिप्ट लिखकर बटन दबाएं।</div>
 
     <div class="result-box" id="resultBox">
       <div style="font-size: 0.9rem; color: #38bdf8; font-weight: 600;">आपकी AI ऑडियो तैयार है:</div>
@@ -157,60 +130,66 @@
     </div>
   </div>
 
-  <script type="module">
-    import { EdgeTTS } from 'https://cdn.jsdelivr.net/npm/edge-tts-universal/dist/browser.js';
-
+  <script>
     const scriptInput = document.getElementById('scriptInput');
-    const voiceSelect = document.getElementById('voiceSelect');
-    const pitchSelect = document.getElementById('pitchSelect');
-    const rateSelect = document.getElementById('rateSelect');
+    const engineSelect = document.getElementById('engineSelect');
     const generateBtn = document.getElementById('generateBtn');
     const statusText = document.getElementById('statusText');
     const resultBox = document.getElementById('resultBox');
     const audioPlayer = document.getElementById('audioPlayer');
     const downloadBtn = document.getElementById('downloadBtn');
 
-    let currentAudioUrl = null;
-
     generateBtn.addEventListener('click', async () => {
       const text = scriptInput.value.trim();
       if (!text) {
-        statusText.textContent = 'कृपया पहले कोई हिंदी या अंग्रेजी स्क्रिप्ट लिखें!';
+        statusText.textContent = 'कृपया पहले कोई स्क्रिप्ट लिखें!';
         return;
       }
 
       generateBtn.disabled = true;
       resultBox.style.display = 'none';
-      statusText.textContent = 'AI सर्वर से असली आवाज़ तैयार हो रही है, कृपया 2-3 सेकंड रुकें...';
+      statusText.textContent = 'AI सर्वर से आवाज़ बन रही है (पहली बार फ्री लॉगिन पॉपअप आ सकता है)...';
 
       try {
-        const tts = new EdgeTTS(text, voiceSelect.value, {
-          pitch: pitchSelect.value,
-          rate: rateSelect.value
-        });
+        const choice = engineSelect.value;
+        let options = {};
 
-        const result = await tts.synthesize();
-        const audioBlob = new Blob([await result.audio.arrayBuffer()], { type: 'audio/mpeg' });
-
-        if (currentAudioUrl) {
-          URL.revokeObjectURL(currentAudioUrl);
+        if (choice === 'openai-onyx') {
+          options = { provider: 'openai', model: 'gpt-4o-mini-tts', voice: 'onyx' };
+        } else if (choice === 'openai-echo') {
+          options = { provider: 'openai', model: 'gpt-4o-mini-tts', voice: 'echo' };
+        } else if (choice === 'openai-nova') {
+          options = { provider: 'openai', model: 'gpt-4o-mini-tts', voice: 'nova' };
+        } else if (choice === 'aws-kajal') {
+          options = { provider: 'aws-polly', voice: 'Kajal', engine: 'neural', language: 'hi-IN' };
+        } else if (choice === 'elevenlabs-adam') {
+          options = { provider: 'elevenlabs', voice: 'pNInz6obpgDQGcFmaJgB' };
         }
-        currentAudioUrl = URL.createObjectURL(audioBlob);
 
-        audioPlayer.src = currentAudioUrl;
+        const audio = await puter.ai.txt2speech(text, options);
+        
+        audioPlayer.src = audio.src;
         resultBox.style.display = 'block';
-        statusText.textContent = 'आवाज़ बन गई है! नीचे Play दबाकर सुनें या MP3 डाउनलोड करें।';
+        statusText.textContent = 'आवाज़ बन गई है! नीचे Play दबाकर सुनें या डाउनलोड करें।';
         audioPlayer.play();
 
-        downloadBtn.onclick = () => {
+        downloadBtn.onclick = async () => {
+          statusText.textContent = 'MP3 फाइल सेव हो रही है...';
+          const response = await fetch(audio.src);
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = currentAudioUrl;
+          a.href = url;
           a.download = 'pikachu-ai-voice.mp3';
+          document.body.appendChild(a);
           a.click();
+          a.remove();
+          statusText.textContent = 'MP3 फाइल डाउनलोड हो गई!';
         };
+
       } catch (err) {
         console.error(err);
-        statusText.textContent = 'कनेक्शन में दिक्कत आई। कृपया दोबारा बटन दबाएं या इंटरनेट जांचें।';
+        statusText.textContent = 'त्रुटि: ' + (err.message || 'पॉपअप ब्लॉक हो गया या नेटवर्क रुका। कृपया पॉपअप Allow करें।');
       } finally {
         generateBtn.disabled = false;
       }
